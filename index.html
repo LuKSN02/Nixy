@@ -267,59 +267,6 @@ h1{background:linear-gradient(100deg,var(--framb) 35%,var(--rosa) 50%,var(--fram
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.anima,.anima .area,.anima .linha li,.anima .selos span{opacity:1;transform:none;translate:none}.ceu{display:none}}
 </style>
-<style id="refino">
-/* Refino visual: apague este bloco para voltar ao estilo anterior */
-:root{--sombra:0 1px 2px rgba(75,27,48,.06),0 24px 48px -28px rgba(75,27,48,.38)}
-body{background:radial-gradient(900px 620px at 88% -4%,color-mix(in srgb,var(--rosa) 34%,transparent),transparent 70%),radial-gradient(700px 500px at -10% 30%,color-mix(in srgb,var(--menta) 45%,transparent),transparent 70%),var(--bg)}
-.ceu,.letreiro,.fita,.faisca{display:none}
-h2{letter-spacing:-.02em}
-.mao{font:800 .8rem/1.4 var(--f2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
-.btn{min-height:50px;padding:12px 28px}
-.hero{padding:72px 0 24px;min-height:min(640px,calc(100vh - 70px))}
-h1{font-size:clamp(5rem,14vw,10rem);margin:14px 0 6px}
-.lead{font-size:clamp(1.35rem,2.4vw,1.8rem);max-width:26ch;margin-bottom:22px}
-.status{border:1px solid color-mix(in srgb,var(--menta-e) 22%,transparent)}
-.tags li{border:1px solid var(--linha);border-radius:99px;padding:7px 15px}
-.colagem{max-width:400px;margin:0;padding:12px;border-radius:220px 220px 32px 32px;rotate:none;animation:entrar .8s .2s both}
-.colagem:hover{rotate:none}
-.colagem img{border-radius:208px 208px 22px 22px}
-.colagem figcaption{position:static;padding:12px 0 2px;margin:0;font:italic 600 1.05rem var(--f1);letter-spacing:0;text-transform:none}
-.nota{right:auto;left:-18px;top:auto;bottom:96px;rotate:none;padding:9px 18px;box-shadow:var(--sombra)}
-.onda{height:34px;margin-top:40px;opacity:.6}
-.onda i{animation-duration:2.8s}
-.bloco{margin-top:112px}
-.cabeca{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:30px}
-.cabeca .mao{margin-bottom:8px}
-.elenco{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-.cartaz{border:0;border-radius:22px;animation:entrar .6s both}
-.cartaz:hover,.cartaz:focus-visible{rotate:none;translate:0 -8px}
-.cartaz::after{display:none}
-.legenda-cartaz{left:0;right:0;bottom:0;border-radius:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(30,8,20,.94) 62%);color:#fff}
-.areas{grid-template-columns:repeat(3,1fr)}
-.area{padding:32px;border-radius:22px;box-shadow:var(--sombra)}
-.area>.ic{width:56px;height:56px;padding:13px;border-radius:16px;background:var(--rosa-c);margin-bottom:8px}
-.area.estudio>.ic{background:rgba(255,255,255,.09)}
-.area.verde>.ic{background:var(--sup)}
-.area:hover .ic{animation:none}
-.sobre{align-items:center;padding:clamp(24px,5vw,56px);background:var(--sup);border:1px solid var(--linha);border-radius:32px;box-shadow:var(--sombra)}
-.sobre h2{margin-bottom:18px}
-.foto-sobre{rotate:none;padding:10px;border-radius:999px;align-self:center}
-.foto-sobre img{border-radius:999px}
-.foto-sobre figcaption{display:none}
-.linha{gap:22px;margin-top:34px}
-.linha li{border:1px solid var(--linha);border-top:4px solid var(--framb);border-radius:18px;background:var(--sup);padding:24px}
-.convite-final{padding:72px 24px;background:var(--studio);border-radius:32px}
-.convite-final h2{color:#fff3f7}
-.convite-final .mao{color:#ff9dbd}
-.convite-final .btn{margin-top:22px;background:#ff9dbd;border-color:#ff9dbd;color:#35182a}
-.rede,.quadro{box-shadow:var(--sombra)}
-@media(max-width:900px){
- .hero{padding-top:36px;min-height:0}
- .areas{grid-template-columns:1fr}
- .colagem{max-width:320px;justify-self:center}
-}
-@media(max-width:560px){.elenco{grid-template-columns:1fr 1fr;gap:14px}.nota{left:-4px}.legenda-cartaz{padding:36px 12px 12px}}
-</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,11 +322,6 @@ h1{font-size:clamp(5rem,14vw,10rem);margin:14px 0 6px}
   </div>
   <div class="onda" aria-hidden="true"></div>
   <div class="letreiro" aria-hidden="true"><div></div></div>
-
-  <div class="bloco anima">
-    <div class="cabeca"><div><p class="mao">para ouvir</p><h2>Dublagens em destaque</h2></div><a class="btn claro" href="#dublagens">Ver todas</a></div>
-    <div class="elenco" id="destaques"></div>
-  </div>
 
   <div class="areas bloco anima">
     <a class="area estudio" href="#dublagens"><svg class="ic"><use href="#i-mic"/></svg><h3>Cabine de dublagem</h3><p>Faço fan dublagem há cerca de 3 anos, geralmente em projetos pequenos.</p><strong>Ver dublagens <svg class="ic"><use href="#i-seta"/></svg></strong></a>
@@ -521,7 +463,7 @@ const EN = {
   "próximo capítulo":"next chapter", "Ir mais longe":"Going further", "Me aperfeiçoar e, quem sabe, entrar em projetos maiores.":"Keep improving and, who knows, join bigger projects.",
   "♡ Cumpro prazos":"♡ I meet deadlines", "♡ Sempre aprendendo":"♡ Always learning", "♡ Disposta a participar":"♡ Happy to take part",
   "tem um personagem esperando uma voz?":"got a character waiting for a voice?", "Vamos criar juntos":"Let's create together", "Ver contatos":"See contacts",
-  "meu elenco":"my cast", "para ouvir":"take a listen", "Dublagens em destaque":"Featured dubs", "Ver todas":"See all", "Clique em um personagem para assistir ou ouvir a dublagem.":"Click a character to watch or listen to the dub.", "Filtrar dublagens":"Filter dubs",
+  "meu elenco":"my cast", "Clique em um personagem para assistir ou ouvir a dublagem.":"Click a character to watch or listen to the dub.", "Filtrar dublagens":"Filter dubs",
   "Tudo":"All", "Cenas":"Scenes", "Falas":"Lines", "Música":"Music",
   "meu caderninho":"my sketchbook", "Clique em um desenho para ver em tamanho maior.":"Click a drawing to see it larger.", "Filtrar desenhos":"Filter drawings",
   "Os desenhos ainda não são para comissão. São somente artes da própria Nixy, para você apreciar ♡":"Drawing commissions are not open yet. These are just Nixy's own artworks, for you to enjoy ♡",
@@ -795,7 +737,6 @@ async function partilhar(title, url) {
 /* Inicialização */
 traduzirArvore(document.body);
 $$("[data-retrato]").forEach(i => i.src = $("#principal").src);
-$("#destaques").replaceChildren(...CONFIG.dublagens.filter(d => d.video || d.audio).slice(0, 4).map(cartaz));
 filtros($("#f-dublagens"), CONFIG.categoriasDublagem, c => {
   const itens = CONFIG.dublagens.filter(d => !c || d.categoria === c);
   $("#elenco").replaceChildren(...(itens.length ? itens.map(cartaz) : [nada()]));
