@@ -29,6 +29,7 @@ Está **disponível para convites** e disposta a participar de projetos maiores.
 | Fern | Frieren | Cena |
 | Cindy | Ordem Paranormal | Cena |
 | Escarlata | Ordem Paranormal | Cena |
+| Maomao | Diários de uma Apotecária | Cena |
 | R O U N D 1 | Zombie Stage | Música |
 | KARMA | Alien Stage | Música |
 
