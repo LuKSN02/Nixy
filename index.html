@@ -1070,7 +1070,33 @@ if ("IntersectionObserver" in window) {
     modal.showModal();
   };
   sim.onclick = () => { modal.close(); servir(true); };
-  nao.onclick = () => modal.close();
+  /* "Agora não": a arte desbota, a taça é guardada e voa até o botão do topo */
+  const textoConvite = convidado.textContent;
+  nao.onclick = async () => {
+    if (calmo) return modal.close();
+    sim.disabled = nao.disabled = true;
+    titulo.textContent = en ? "Another time, then." : "Fica pra próxima.";
+    convidado.textContent = en ? "I'll keep your glass right up here." : "Vou guardar sua taça bem ali em cima.";
+    const quadro = modal.querySelector(".quadro-drink"), op = { fill:"forwards", easing:"ease-in-out" };
+    const efeitos = [quadro.animate({ filter:["none", "grayscale(1) brightness(.55)"], transform:["none", "rotate(-3deg) scale(.94)"] }, { ...op, duration:700 })];
+    await new Promise(r => setTimeout(r, 1300));
+    const origem = nao.getBoundingClientRect();
+    const sumir = modal.animate({ opacity:[1, 0], transform:["none", "scale(.96)"] }, { ...op, duration:400 });
+    await sumir.finished;
+    modal.close(); sumir.cancel(); efeitos.forEach(e => e.cancel());
+    sim.disabled = nao.disabled = false; convidado.textContent = textoConvite;
+    const taca = el("span", { textContent:"🍷", ariaHidden:"true" });
+    const x = origem.left + origem.width / 2 - 24, y = origem.top + origem.height / 2 - 24;
+    taca.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:48px;height:48px;z-index:60;font-size:40px;line-height:48px;text-align:center;pointer-events:none`;
+    document.body.append(taca);
+    const alvo = abre.getBoundingClientRect();
+    const dx = alvo.left + alvo.width / 2 - 24 - x, dy = alvo.top + alvo.height / 2 - 24 - y;
+    await taca.animate([{ transform:"scale(.4)", opacity:0 }, { transform:`translate(${dx * .3}px,${dy * .15 - 90}px) scale(1.9) rotate(-20deg)`, opacity:1, offset:.35 },
+      { transform:`translate(${dx}px,${dy}px) scale(.5) rotate(360deg)`, opacity:1 }], { duration:1100, easing:"cubic-bezier(.5,0,.3,1)" }).finished;
+    taca.remove();
+    abre.animate({ transform:["scale(1)", "scale(1.5) rotate(-18deg)", "scale(.9) rotate(14deg)", "scale(1.2) rotate(-8deg)", "scale(1)"],
+      boxShadow:["0 0 0 0 #ff2f7a", "0 0 0 16px #ff2f7a00"] }, { duration:800 });
+  };
   modal.onclick = e => { if (e.target === modal) modal.close(); };
   let guardado; try { guardado = localStorage.getItem("nixy-alma"); } catch {}
   vestir(!!guardado);
